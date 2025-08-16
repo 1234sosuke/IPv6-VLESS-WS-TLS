@@ -1,14 +1,14 @@
-# IPv6 VLESS+TCP+Reality 一键安装脚本
+# IPv6 VLESS+WebSocket+TLS 一键安装脚本
 
-这是一个用于在支持IPv6的服务器上批量部署VLESS+TCP+Reality的一键安装脚本。该脚本会自动检测服务器上的所有IPv6地址，并为每个地址配置一个独立的VLESS+Reality节点。
+这是一个用于在支持IPv6的服务器上批量部署VLESS+WebSocket+TLS的一键安装脚本。该脚本会自动检测服务器上的所有IPv6地址，并为每个地址配置一个独立的VLESS+WebSocket+TLS节点。
 
 ## 特点
 
 - 自动检测并使用所有可用的IPv6地址
 - 为每个IPv6地址创建独立的入站和出站配置
-- 自动生成Reality协议所需的密钥对
+- 使用WebSocket协议和TLS加密，与x-ui导出配置兼容
 - 提供完整的V2rayN客户端导入链接
-- 无需域名，使用Reality协议进行伪装
+- 支持通过Cloudflare绑定域名以获得更好的连接体验
 
 ## 使用方法
 

@@ -1,13 +1,13 @@
 #!/bin/bash
 
-# IPv6批量VLESS+TCP+Reality一键安装脚本
+# IPv6批量VLESS+WebSocket+TLS一键安装脚本
 # 修复版 - 完整无截断
 
 set -e  # 遇到错误立即退出
 
-echo "========================================"
-echo "IPv6 VLESS+TCP+Reality 一键部署脚本"
-echo "========================================"
+echo "========================================="
+echo "IPv6 VLESS+WebSocket+TLS 一键部署脚本"
+echo "========================================="
 
 # 检查root权限
 if [[ $EUID -ne 0 ]]; then
@@ -67,6 +67,8 @@ UUID=$(cat /proc/sys/kernel/random/uuid)
 START_PORT=20000
 SNI="www.bing.com"
 DEST="www.bing.com:443"
+WS_PATH="/vless01"
+HOST="www.bing.com"
 
 # 生成Reality密钥对
 KEYS=$(/usr/local/bin/xray x25519)
@@ -113,13 +115,18 @@ for i in "${!IPV6_ADDRESSES[@]}"; do
                 ]
             },
             "streamSettings": {
-                "network": "tcp",
-                "security": "reality",
-                "realitySettings": {
-                    "dest": "$DEST",
-                    "serverNames": ["$SNI"],
-                    "privateKey": "$PRIVATE_KEY",
-                    "shortIds": ["", "0123456789abcdef"]
+                "network": "ws",
+                "security": "tls",
+                "wsSettings": {
+                    "path": "$WS_PATH",
+                    "headers": {
+                        "Host": "$HOST"
+                    }
+                },
+                "tlsSettings": {
+                    "serverName": "$SNI",
+                    "alpn": ["h2", "http/1.1", "h3"],
+                    "fingerprint": "chrome"
                 }
             }
         }
@@ -241,17 +248,18 @@ for i in "${!IPV6_ADDRESSES[@]}"; do
     IPV6_ADDR="${IPV6_ADDRESSES[i]}"
     
     # 生成VLESS链接
-    VLESS_URL="vless://$UUID@[$IPV6_ADDR]:$PORT?type=tcp&security=reality&pbk=$PUBLIC_KEY&fp=chrome&sni=$SNI&sid=&flow=xtls-rprx-vision#VLESS-Reality-IPv6-$((i + 1))"
+    VLESS_URL="vless://$UUID@[$IPV6_ADDR]:$PORT?type=ws&security=tls&path=$WS_PATH&host=$HOST&fp=chrome&alpn=h2%2Chttp%2F1.1%2Ch3&sni=$SNI#VLESS-WS-TLS-IPv6-$((i + 1))"
     echo "$VLESS_URL"
     echo ""
 done
 
-echo "=========================================="
+echo "========================================="
 echo "重要说明："
-echo "1. SNI域名 ($SNI) 仅用于伪装，无需拥有"
-echo "2. 不需要通过Cloudflare绑定域名"
+echo "1. SNI域名 ($SNI) 用于TLS加密，建议使用自己的域名"
+echo "2. 可以通过Cloudflare绑定域名以获得更好的连接体验"
 echo "3. 客户端网络必须支持IPv6"
 echo "4. 可同时使用多个节点实现负载均衡"
+echo "5. 当前配置使用WebSocket协议和TLS加密，与x-ui导出配置兼容"
 echo ""
 echo "管理命令："
 echo "查看状态: systemctl status xray"

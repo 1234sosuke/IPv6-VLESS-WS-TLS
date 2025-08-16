@@ -2,13 +2,13 @@
 
 # 显示标题
 Write-Host "========================================" -ForegroundColor Cyan
-Write-Host "IPv6 VLESS+TCP+Reality 脚本下载器 (Windows版)" -ForegroundColor Cyan
+Write-Host "IPv6 VLESS+WS+TLS 脚本下载器 (Windows版)" -ForegroundColor Cyan
 Write-Host "========================================" -ForegroundColor Cyan
 Write-Host ""
 
 # 下载脚本
 Write-Host "正在从GitHub下载脚本..." -ForegroundColor Yellow
-$scriptUrl = "https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-TCP-Reality/main/fix_ipv6_vless.sh"
+$scriptUrl = "https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-WS-TLS/main/fix_ipv6_vless.sh"
 
 try {
     # 使用Invoke-WebRequest下载脚本

@@ -1,4 +1,4 @@
-# IPv6 VLESS+TCP+Reality 脚本上传与使用说明
+# IPv6 VLESS+WS+TLS 脚本上传与使用说明
 
 ## Windows用户下载脚本
 
@@ -16,7 +16,7 @@
 2. 确保您有GitHub账号，并且已经登录。
 
 3. 如果您想上传到自己的GitHub仓库，请修改 `upload_to_github.bat` 文件中的仓库URL。
-   当前设置的仓库URL为：`https://github.com/1234sosuke/IPv6-VLESS-TCP-Reality.git`
+   当前设置的仓库URL为：`https://github.com/1234sosuke/IPv6-VLESS-WS-TLS.git`
 
 4. 双击运行 `upload_to_github.bat` 文件。
 
@@ -28,7 +28,7 @@
 
 6. 上传完成后，您的脚本可以通过以下命令在Ubuntu系统上运行：
    ```
-   curl -fsSL https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-TCP-Reality/main/fix_ipv6_vless.sh | bash
+   curl -fsSL https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-WS-TLS/main/fix_ipv6_vless.sh | bash
    ```
 
 ## 注意事项
