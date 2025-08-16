@@ -70,7 +70,7 @@ DEST="www.bing.com:443"
 WS_PATH="/vless01"
 HOST="www.bing.com"
 
-# 生成Reality密钥对
+# 生成WebSocket路径
 KEYS=$(/usr/local/bin/xray x25519)
 PRIVATE_KEY=$(echo "$KEYS" | grep "Private key:" | cut -d' ' -f3)
 PUBLIC_KEY=$(echo "$KEYS" | grep "Public key:" | cut -d' ' -f3)
@@ -103,8 +103,7 @@ for i in "${!IPV6_ADDRESSES[@]}"; do
             "settings": {
                 "clients": [
                     {
-                        "id": "$UUID",
-                        "flow": "xtls-rprx-vision"
+                        "id": "$UUID"
                     }
                 ],
                 "decryption": "none",
@@ -219,7 +218,7 @@ fi
 # 输出结果
 echo ""
 echo "=========================================="
-echo "🎉 IPv6 VLESS+TCP+Reality 部署完成！"
+echo "🎉 IPv6 VLESS+WebSocket+TLS 部署完成！"
 echo "=========================================="
 echo "配置参数："
 echo "UUID: $UUID"
