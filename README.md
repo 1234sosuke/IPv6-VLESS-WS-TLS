@@ -17,7 +17,7 @@
 在Ubuntu/Debian系统上，使用以下命令一键安装：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-TCP-Reality/main/fix_ipv6_vless.sh | bash
+curl -fsSL https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-WS-TLS/main/fix_ipv6_vless.sh | bash
 ```
 
 ### 手动安装
@@ -25,7 +25,7 @@ curl -fsSL https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-TCP-Reality/m
 1. 下载脚本：
 
 ```bash
-wget https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-TCP-Reality/main/fix_ipv6_vless.sh
+wget https://raw.githubusercontent.com/1234sosuke/IPv6-VLESS-WS-TLS/main/fix_ipv6_vless.sh
 ```
 
 2. 添加执行权限：
